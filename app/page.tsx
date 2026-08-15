@@ -1,8 +1,9 @@
 "use client";
 
 
+// import { ParentCompnent } from "@/components/experimants/first/passFromCHild";
+import { CHildComponent } from "@/components/experimants/firstReverse/passFromParents";
 import Modal from "@/components/experimants/second/second";
-import Image from "next/image";
 import { useState } from "react";
 
 export default function Home() {
@@ -21,6 +22,11 @@ export default function Home() {
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </main>
+
+
+    <h1>Hi there</h1>
+    {/* <ParentCompnent/> */}
+    <CHildComponent/>
     </div>
   );
 }

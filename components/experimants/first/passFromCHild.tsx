@@ -3,8 +3,9 @@ import { useState } from "react";
 type Props= {
   sendDataToParent: (data:string) => void
 }
+//  xndiry vor  child ic data a poxancvum parent u do ->petka parent ic childm poxances
 
-export function ParentCompnent() {
+function ParentCompnent() {
   const [dataFromChild, setDataFromChild] = useState<string|null>(null);
 
   const handleChild = (data: string) => {
@@ -19,7 +20,7 @@ export function ParentCompnent() {
     </div>
   );
 }
-
+//galsia info ubdata a linum f() from child
 function CHildComponent(props:Props) {
   return (
     <div>
@@ -28,6 +29,7 @@ function CHildComponent(props:Props) {
         placeholder="from Child..."
         onChange={(e) => props.sendDataToParent(e.target.value)}
       />
+    
     </div>
   );
 }
