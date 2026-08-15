@@ -20,14 +20,15 @@ export default function Modal({ isOpen, onClose }:processMOdal) {
 
   if (!isOpen || !mounted) return null;
 
-  // Now document.body safely exists on the client side!
+
+
+
   // return createPortal(
   //   <div className="modal-overlay" onClick={onClose}>
   //     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-  //       <h2>⚡ Next.js Portal Magic!</h2>
+  //       <h2>⚡ Next.js Standard Render!</h2>
   //       <p>
-  //         Server-Side Rendering (SSR) safe! 
-  //         I bypassed the server restrictions and teleported directly into the browser client's HTML body element.
+  //         I am rendering inside my original parent container now.
   //       </p>
   //       <button className="close-btn" onClick={onClose}>
   //         Awesome!
@@ -38,12 +39,22 @@ export default function Modal({ isOpen, onClose }:processMOdal) {
   // );
 
 
-  return createPortal(
-    <div className="modal-overlay" onClick={onClose}>
+
+
+
+return createPortal(
+    <div 
+      className="modal-overlay" 
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <h2>⚡ Next.js Standard Render!</h2>
+        <h2>⚡ Consistency {'>'} Perfection 🚀</h2>
         <p>
-          I am rendering inside my original parent container now.
+          Whether you are building your first website or learning React/Next.js, 
+          the secret isn't genius—it's showing up every single day at your desk. 
+          What are you building this week? Drop it in the comments! 👇
         </p>
         <button className="close-btn" onClick={onClose}>
           Awesome!
@@ -52,4 +63,5 @@ export default function Modal({ isOpen, onClose }:processMOdal) {
     </div>,
     document.body
   );
+  
 }
